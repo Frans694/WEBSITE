@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05030c">
+<title>MIKIE ★</title>
+<meta name="description" content="MIKIE — katalog produk digital Android & iOS. Lihat daftar harga, order cepat, bayar via QRIS.">
+<meta property="og:title" content="MIKIE">
+<meta property="og:description" content="Katalog produk digital Android & iOS. Lihat daftar harga dan order via QRIS.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305030c'/%3E%3Ctext x='32' y='45' font-size='36' font-weight='900' text-anchor='middle' fill='%23a855f7' font-family='Arial'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Orbitron:wght@700;900&display=swap">
+<style>
+:root{
+  --bg:#05030c; --panel:#120a24; --panel-2:#0b0617;
+  --line:rgba(140,90,230,.22); --line-2:rgba(170,120,255,.44);
+  --purple:#a855f7; --purple-d:#7c3aed; --purple-l:#c084fc;
+  --text:#f2ecff; --muted:#9d8fc0; --red:#e0112b; --ok:#34d399;
+  --display:'Orbitron',system-ui,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(120% 42% at 50% 36%, rgba(168,85,247,.20), transparent 70%),
+    radial-gradient(90% 30% at 50% 0%, rgba(124,58,237,.20), transparent 70%),
+    radial-gradient(80% 34% at 50% 100%, rgba(192,132,252,.12), transparent 70%),
+    var(--bg);
+  background-attachment:fixed;
+  color:var(--text); font-family:var(--body);
+  padding-left:max(16px, env(safe-area-inset-left,0px));
+  padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-bottom:86px; min-height:100vh;
+  -webkit-font-smoothing:antialiased; line-height:1.5;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+.wrap{max-width:720px;margin:0 auto}
+
+header{
+  position:sticky; top:env(safe-area-inset-top,0px); z-index:30;
+  margin:0 calc(-1 * max(16px, env(safe-area-inset-left,0px)));
+  padding:14px max(16px, env(safe-area-inset-left,0px));
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  background:linear-gradient(var(--bg) 68%, rgba(5,3,12,.84));
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(168,85,247,.12);
+}
+.brand{
+  margin:0; font:900 clamp(1.15rem,5vw,1.55rem)/1 var(--display);
+  letter-spacing:.12em; text-transform:uppercase;
+  background:linear-gradient(90deg,#7c3aed,#c084fc 45%,#ffffff 78%,#a855f7);
+  background-size:220% auto;
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  text-shadow:0 0 26px rgba(168,85,247,.5);
+  animation:shine 5s linear infinite;
+}
+@keyframes shine{to{background-position:220% center}}
+.tag{margin:3px 0 0;color:var(--muted);font-size:.76rem;letter-spacing:.02em}
+
+.burger{
+  flex:none; width:46px; height:46px; display:grid; place-content:center; gap:5px;
+  border-radius:13px; border:1px solid var(--line-2);
+  background:rgba(18,10,36,.9); cursor:pointer; padding:0;
+  transition:transform .14s cubic-bezier(.3,.7,.4,1.2), border-color .2s;
+}
+.burger:active{transform:scale(.9)}
+.burger span{display:block;width:20px;height:2px;border-radius:2px;background:var(--purple-l);transition:transform .2s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.burger:focus-visible{outline:2px solid #c9a8ff;outline-offset:2px}
+
+.menu{
+  position:absolute; right:max(16px, env(safe-area-inset-right,0px));
+  top:calc(100% - 4px); width:min(264px, calc(100vw - 32px));
+  display:none; gap:10px; padding:12px; border-radius:16px;
+  background:linear-gradient(180deg,#170d2c,#0a0616);
+  border:1px solid var(--line-2);
+  box-shadow:0 20px 46px rgba(0,0,0,.65), 0 0 30px rgba(168,85,247,.16);
+  animation:menuIn .18s ease-out;
+}
+.menu.open{display:grid}
+@keyframes menuIn{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
+.menu .btn{min-height:44px;font-size:.76rem}
+
+.btn{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  min-height:46px; padding:0 16px; border-radius:12px;
+  border:1px solid rgba(170,120,255,.38);
+  background:linear-gradient(180deg, var(--purple), var(--purple-d));
+  color:#fff; font:800 .8rem var(--body);
+  letter-spacing:.04em; text-transform:uppercase;
+  text-decoration:none; cursor:pointer;
+  box-shadow:0 8px 22px rgba(168,85,247,.28);
+  transition:transform .14s cubic-bezier(.3,.7,.4,1.2), filter .15s, box-shadow .15s;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+}
+.btn:hover{filter:brightness(1.12)}
+.btn:active,.btn.pressed{transform:scale(.93)}
+.btn:focus-visible{outline:2px solid #c9a8ff;outline-offset:2px}
+.btn.ghost{background:linear-gradient(180deg,#1b1036,#120a24);border-color:var(--line);box-shadow:none}
+.btn.sm{min-height:36px;padding:0 14px;font-size:.7rem;border-radius:10px}
+.btn.block{width:100%}
+.btn.danger{background:linear-gradient(180deg,#e0112b,#9b0a1e);border-color:rgba(255,120,140,.45);box-shadow:0 8px 22px rgba(224,17,43,.32)}
+.btn[disabled]{opacity:.45;filter:grayscale(.4);cursor:not-allowed;box-shadow:none}
+
+.search{margin:16px 0 12px}
+.search input{
+  width:100%; height:48px; padding:0 16px; border-radius:13px;
+  border:1px solid var(--line); background:rgba(18,10,36,.82);
+  color:var(--text); font:400 .9rem var(--body);
+  outline:none; transition:border-color .2s, box-shadow .2s;
+}
+.search input::placeholder{color:#6f5f93}
+.search input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(168,85,247,.16)}
+
+.ref-banner{
+  margin:0 0 12px; padding:10px 14px; border-radius:12px;
+  background:linear-gradient(140deg, rgba(168,85,247,.18), rgba(52,211,153,.12));
+  border:1px solid var(--line-2);
+  font-size:.78rem; font-weight:600; color:#d5bcff;
+  display:flex; align-items:center; gap:8px;
+}
+.ref-banner b{color:#34d399; font-family:var(--display); letter-spacing:.08em}
+
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 0 16px;padding:2px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none; height:36px; padding:0 16px; border-radius:999px;
+  border:1px solid var(--line); background:rgba(18,10,36,.82);
+  color:var(--muted); font:700 .73rem var(--body); letter-spacing:.04em;
+  cursor:pointer; transition:background .15s,color .15s,transform .14s;
+  -webkit-tap-highlight-color:transparent;
+}
+.chip:active{transform:scale(.93)}
+.chip[aria-pressed="true"]{
+  background:linear-gradient(180deg,var(--purple),var(--purple-d));
+  border-color:rgba(190,150,255,.55); color:#fff;
+  box-shadow:0 6px 18px rgba(168,85,247,.35);
+}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{
+  position:relative; display:flex; flex-direction:column; min-width:0;
+  padding:10px 10px 12px; border-radius:16px;
+  background:linear-gradient(180deg,var(--panel),var(--panel-2));
+  border:1px solid var(--line);
+  box-shadow:0 12px 28px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.03);
+  cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+  transition:transform .18s cubic-bezier(.3,.7,.4,1.2), box-shadow .18s, border-color .18s;
+}
+.card:active{transform:scale(.945)}
+.card:hover{border-color:var(--line-2);box-shadow:0 14px 32px rgba(168,85,247,.18)}
+.card.reveal{opacity:0;transform:translateY(32px) scale(.96)}
+.card.reveal.in{opacity:1;transform:none;transition:opacity .55s ease,transform .6s cubic-bezier(.2,.8,.25,1);transition-delay:var(--d,0ms)}
+
+.cover{position:relative;aspect-ratio:1/.9;border-radius:11px;overflow:hidden;display:grid;place-items:center;background:#0a0518;border:1px solid rgba(168,85,247,.16)}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(130deg,rgba(255,255,255,.14),transparent 42%),repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 9px);pointer-events:none}
+.cover .em{font-size:2.5rem;line-height:1;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55));z-index:1;overflow:hidden;max-width:100%;padding:0 4px;text-align:center}
+.cover .glow{position:absolute;width:80%;height:80%;border-radius:50%;background:radial-gradient(circle,rgba(168,85,247,.55),transparent 68%);filter:blur(14px)}
+.badge{position:absolute;top:8px;left:8px;z-index:2;padding:3px 9px;border-radius:999px;background:linear-gradient(180deg,#ff3b55,#c40f27);color:#fff;font:800 .56rem var(--body);letter-spacing:.09em;text-transform:uppercase;box-shadow:0 4px 12px rgba(224,17,43,.5)}
+.eyebrow{margin:12px 0 4px;font:700 .6rem var(--display);letter-spacing:.2em;color:#a78bfa;text-transform:uppercase}
+.card h2{margin:0;font:800 .96rem/1.22 var(--body);text-transform:uppercase;overflow-wrap:anywhere}
+.meta{margin:5px 0 11px;font-size:.64rem;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.card .btn{margin-top:auto;min-height:40px;font-size:.72rem;padding:0 8px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:34px 0;font-size:.85rem;line-height:1.6}
+
+.info{margin-top:36px}
+.info h2{margin:0 0 14px;font:900 .92rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:#b79cf5}
+.steps{list-style:none;counter-reset:s;margin:0 0 30px;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--line);font-size:.85rem;line-height:1.55}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-content:center;background:var(--purple);font:800 .75rem var(--body);color:#fff;box-shadow:0 0 14px rgba(168,85,247,.55)}
+.faq details{margin-bottom:10px;border-radius:14px;background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--line);overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:14px 40px 14px 14px;position:relative;font-weight:700;font-size:.85rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:1.15rem;color:#b79cf5;transition:transform .2s}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:0;padding:0 14px 14px;color:var(--muted);font-size:.82rem;line-height:1.65}
+
+footer{margin-top:30px;text-align:center;color:#5a4a7d;font-size:.7rem;letter-spacing:.09em;text-transform:uppercase}
+
+.fab{
+  position:fixed; z-index:40;
+  right:max(16px, env(safe-area-inset-right,0px));
+  bottom:max(16px, env(safe-area-inset-bottom,0px));
+  display:flex; align-items:center; gap:8px;
+  height:50px; padding:0 18px; border-radius:999px;
+  background:linear-gradient(180deg,#25d366,#128c4a);
+  color:#fff; font:800 .76rem var(--body); letter-spacing:.04em;
+  text-decoration:none;
+  box-shadow:0 10px 26px rgba(0,0,0,.55), 0 0 20px rgba(37,211,102,.4);
+  transition:transform .14s;
+}
+.fab:active{transform:scale(.93)}
+.fab svg{width:19px;height:19px}
+
+.modal{
+  position:fixed; inset:0; z-index:50; display:none;
+  align-items:center; justify-content:center;
+  padding:max(16px, env(safe-area-inset-top,0px)) max(16px, env(safe-area-inset-right,0px))
+          max(16px, env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px));
+  background:rgba(3,1,8,.78);
+  backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px);
+}
+.modal.open{display:flex}
+.sheet{
+  width:100%; max-width:440px; max-height:100%; overflow:auto;
+  padding:20px 16px 16px; border-radius:20px;
+  background:linear-gradient(180deg,#170d2c,#0a0616);
+  border:1px solid var(--line-2);
+  box-shadow:0 26px 66px rgba(0,0,0,.7), 0 0 44px rgba(168,85,247,.14);
+  animation:pop .2s ease-out;
+  scrollbar-width:thin; scrollbar-color:rgba(168,85,247,.5) transparent;
+}
+.sheet::-webkit-scrollbar{width:5px}
+.sheet::-webkit-scrollbar-thumb{background:rgba(168,85,247,.5);border-radius:99px}
+@keyframes pop{from{transform:translateY(12px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.sheet h3{margin:0 0 14px;text-align:center;font:800 1rem/1.3 var(--body);letter-spacing:.03em;color:#c9a8ff;text-transform:uppercase}
+
+.sheet input[type="text"],
+.sheet input[type="tel"],
+.sheet input[type="password"],
+.sheet input[type="number"]{
+  width:100%; height:46px; padding:0 14px; border-radius:12px;
+  border:1px solid var(--line); background:#0a0518;
+  color:var(--text); font:400 .88rem var(--body); outline:none;
+  transition:border-color .18s, box-shadow .18s;
+}
+.sheet input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(168,85,247,.16)}
+.sheet input::placeholder{color:#6f5f93}
+.sheet label{display:block;margin:11px 0 5px;font-weight:700;font-size:.76rem;color:#b9a3ee}
+
+.row{display:flex;align-items:center;gap:10px;margin-bottom:9px;padding:8px 8px 8px 14px;border-radius:12px;background:rgba(10,5,20,.78);border:1px solid rgba(140,90,230,.24)}
+.row .d{flex:1 1 0;min-width:0;font-weight:600;font-size:.8rem;text-transform:uppercase}
+.row .p{flex:1 1 0;min-width:0;font-weight:800;font-size:.8rem;color:#c4a5ff;font-variant-numeric:tabular-nums}
+.row .btn{min-height:34px;padding:0 14px;font-size:.7rem;border-radius:9px;flex:none}
+.noprice{margin:0 0 14px;text-align:center;color:var(--muted);font-size:.85rem;line-height:1.5}
+
+.order-sheet h3{margin:0 0 6px;font-size:1.02rem}
+.order-sheet .sub{margin:0 0 14px;text-align:center;font-weight:600;font-size:.92rem;color:var(--text)}
+.order-sheet input,.order-sheet select{
+  width:100%; height:48px; padding:0 14px; border-radius:12px;
+  border:1px solid var(--line); background:#0a0518;
+  color:var(--text); font:400 .9rem var(--body); outline:none;
+}
+.order-sheet select{appearance:none;-webkit-appearance:none;padding-right:38px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23c9a8ff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 14px center}
+.total{margin:16px 0 12px;text-align:center;font:800 1.32rem var(--body);color:#c9a8ff;text-shadow:0 0 22px rgba(168,85,247,.45)}
+.err{min-height:1.1em;margin:0 0 8px;text-align:center;color:#ff7d8f;font-size:.78rem;font-weight:600}
+.order-sheet .btn + .btn{margin-top:10px}
+
+.qr{display:block;width:min(100%,270px);aspect-ratio:1;margin:0 auto 12px;border-radius:14px;background:#fff;padding:8px;object-fit:contain;box-shadow:0 12px 36px rgba(0,0,0,.55)}
+.qr-empty{width:min(100%,270px);aspect-ratio:1;margin:0 auto 12px;border-radius:14px;border:1px dashed var(--line-2);background:rgba(10,5,20,.8);display:grid;place-items:center;text-align:center;color:var(--muted);font-size:.78rem;line-height:1.6;padding:20px}
+.pay-total{margin:0 0 4px;text-align:center;font:800 1.28rem var(--body);color:#c9a8ff}
+.pay-note{margin:0 0 14px;text-align:center;color:var(--muted);font-size:.78rem;line-height:1.55}
+.order-code{margin:0 auto 12px;width:max-content;max-width:100%;padding:9px 16px;border-radius:11px;border:1px dashed rgba(168,85,247,.55);background:rgba(10,5,20,.78);text-align:center;font:800 1.02rem var(--display);letter-spacing:.14em;color:#d5bcff}
+.order-code small{display:block;margin-bottom:3px;font:600 .62rem var(--body);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.close{width:100%;margin-top:4px;background:linear-gradient(180deg,#241348,#160c2c);box-shadow:none}
+
+.settings-sec{
+  margin-bottom:18px; padding:14px 12px; border-radius:14px;
+  background:rgba(10,5,20,.6); border:1px solid var(--line);
+}
+.settings-sec-title{
+  display:flex; align-items:center; gap:8px;
+  font:800 .72rem var(--body); letter-spacing:.1em;
+  color:#c9a8ff; text-transform:uppercase; margin-bottom:12px;
+}
+.settings-sec-title .num{
+  width:22px; height:22px; border-radius:50%;
+  display:grid; place-items:center;
+  background:var(--purple); color:#fff;
+  font:800 .68rem var(--body);
+  box-shadow:0 0 12px rgba(168,85,247,.55);
+}
+.settings-sec-title .cnt{
+  margin-left:auto; font-size:.62rem; color:var(--muted);
+  letter-spacing:.05em; text-transform:none; font-weight:600;
+}
+.settings-sec label{display:block;margin:11px 0 5px;font-weight:700;font-size:.76rem;color:#b9a3ee}
+.settings-sec label:first-of-type{margin-top:0}
+.settings-sec .hint{font-size:.68rem;color:#7a6b96;font-weight:500;margin:-2px 0 6px;line-height:1.5}
+.settings-sec input[type="text"],
+.settings-sec input[type="tel"],
+.settings-sec input[type="number"]{
+  width:100%; height:44px; padding:0 13px; border-radius:11px;
+  border:1px solid var(--line); background:#0a0518;
+  color:var(--text); font:400 .86rem var(--body); outline:none;
+  transition:border-color .18s, box-shadow .18s;
+}
+.settings-sec input::placeholder{color:#6f5f93}
+.settings-sec input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(168,85,247,.16)}
+.settings-sec input[type="file"]{
+  width:100%; height:44px; padding:9px 12px;
+  border-radius:11px; border:1px solid var(--line);
+  background:#0a0518; color:var(--muted);
+  font:400 .78rem var(--body); cursor:pointer;
+}
+.settings-sec input[type="file"]::-webkit-file-upload-button{
+  border:none; background:var(--purple); color:#fff;
+  font:700 .7rem var(--body); padding:7px 13px; border-radius:8px;
+  margin-right:10px; cursor:pointer;
+}
+
+.qris-preview{margin:10px 0 4px;padding:12px;border-radius:12px;border:1px dashed var(--line-2);background:rgba(10,5,20,.78);display:flex;align-items:center;gap:12px}
+.qris-preview-img{flex:none;width:74px;height:74px;border-radius:9px;background:#fff;padding:4px;object-fit:contain;border:1px solid var(--line-2)}
+.qris-preview-empty{flex:none;width:74px;height:74px;border-radius:9px;background:rgba(168,85,247,.10);border:1px dashed var(--line);display:grid;place-items:center;font-size:.6rem;color:var(--muted);text-align:center;padding:6px;line-height:1.3}
+.qris-preview-info{flex:1;min-width:0}
+.qris-preview-info b{display:block;font-size:.78rem;color:#e5d5ff;margin-bottom:3px}
+.qris-preview-info span{font-size:.68rem;color:var(--muted);line-height:1.4;word-break:break-all}
+
+.settings-actions{display:flex;gap:8px;margin-top:6px}
+.settings-actions .btn{flex:1;min-height:44px;font-size:.76rem}
+
+.settings-note{
+  margin-top:12px; padding:10px 12px;
+  border-radius:10px; background:rgba(168,85,247,.08);
+  border:1px solid var(--line);
+  font-size:.7rem; color:#a890d8; line-height:1.55;
+}
+.settings-note b{color:#c9a8ff}
+
+.plist{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.plist-empty{padding:16px 12px;text-align:center;border:1px dashed var(--line);border-radius:11px;font-size:.76rem;color:var(--muted);line-height:1.6}
+.prow{display:flex;align-items:center;gap:10px;padding:9px 8px 9px 10px;border-radius:11px;background:rgba(10,5,20,.78);border:1px solid var(--line);transition:border-color .18s}
+.prow:hover{border-color:var(--line-2)}
+.prow-emo{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:1.2rem;background:linear-gradient(150deg,rgba(168,85,247,.3),rgba(124,58,237,.12));border:1px solid var(--line-2);overflow:hidden}
+.prow-info{flex:1;min-width:0}
+.prow-name{font-weight:700;font-size:.78rem;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+.prow-sub{font-size:.64rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.prow-btn{flex:none;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:rgba(168,85,247,.1);color:#c9a8ff;cursor:pointer;display:grid;place-items:center;transition:transform .14s,background .18s}
+.prow-btn:active{transform:scale(.88)}
+.prow-btn.del{background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.28);color:#ffb4b4}
+.prow-btn svg{width:14px;height:14px}
+
+.prod-modal h3{margin:0 0 12px;font-size:.95rem}
+.prod-modal .hint{font-size:.66rem;color:#7a6b96;font-weight:500;margin:4px 0 0;line-height:1.5}
+.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prod-grid .pf{margin-top:0}
+.prod-grid .pf label{margin:0 0 4px;font-size:.68rem}
+.prod-grid .pf input{height:40px;font-size:.82rem}
+.prod-grid.prices{grid-template-columns:1fr 1fr}
+.prod-sec-label{margin:14px 0 8px;padding-top:12px;border-top:1px dashed var(--line);font:800 .68rem var(--body);letter-spacing:.12em;color:#a890d8;text-transform:uppercase}
+.prod-sec-label.first{margin-top:0;padding-top:0;border-top:none}
+
+/* DEV PANEL */
+.dev-cat-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.dev-cat-row input{flex:1;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#0a0518;color:var(--text);font:700 .78rem var(--body);letter-spacing:.06em;outline:none;text-transform:uppercase;width:auto}
+.dev-cat-row input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(168,85,247,.16)}
+.dev-add-row{display:flex;gap:8px;margin-top:8px}
+.dev-add-row input{flex:1;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#0a0518;color:var(--text);font:600 .78rem var(--body);outline:none;width:auto}
+.dev-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.dev-stat{padding:10px;border-radius:11px;background:rgba(10,5,20,.78);border:1px solid var(--line);text-align:center}
+.dev-stat-num{font:800 .88rem var(--body);color:#c9a8ff}
+.dev-stat-label{font:600 .58rem var(--body);letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-top:2px}
+
+/* RESELLER */
+.res-tabs{display:flex;gap:8px;margin-bottom:14px}
+.res-tab{flex:1;height:40px;border-radius:11px;border:1px solid var(--line);background:rgba(10,5,20,.6);color:var(--muted);font:700 .74rem var(--body);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:background .15s,color .15s}
+.res-tab.active{background:linear-gradient(180deg,var(--purple),var(--purple-d));border-color:rgba(190,150,255,.55);color:#fff}
+.res-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.res-name{font:800 .95rem var(--body);color:#e5d5ff}
+.res-code{font:600 .68rem var(--display);letter-spacing:.14em;color:#a890d8;margin-top:2px}
+.res-balance-card{padding:18px 16px;border-radius:14px;background:linear-gradient(150deg,rgba(168,85,247,.28),rgba(124,58,237,.12));border:1px solid var(--line-2);text-align:center;margin-bottom:12px;box-shadow:0 14px 34px -18px rgba(168,85,247,.8)}
+.res-balance-label{font:700 .68rem var(--body);letter-spacing:.12em;color:#b9a3ee;text-transform:uppercase;margin-bottom:6px}
+.res-balance-amount{font:900 1.8rem/1 var(--body);color:#fff;text-shadow:0 0 22px rgba(168,85,247,.55)}
+.res-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.res-stat{padding:12px;border-radius:12px;background:rgba(10,5,20,.7);border:1px solid var(--line);text-align:center}
+.res-stat-num{font:800 .95rem var(--body);color:#c9a8ff}
+.res-stat-label{font:600 .62rem var(--body);letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-top:3px}
+.res-link-box{display:flex;gap:8px;margin:6px 0 14px}
+.res-link-box input{flex:1;height:42px;padding:0 12px;border-radius:11px;border:1px solid var(--line);background:#0a0518;color:var(--muted);font:500 .74rem var(--body);outline:none;width:auto}
+.res-link-box .btn{min-height:42px;flex:none;padding:0 14px;font-size:.72rem}
+
+.toast-wrap{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:calc(100% - 32px);max-width:400px}
+.toast{padding:11px 18px;border-radius:13px;background:linear-gradient(140deg,#a855f7,#7c3aed);color:#fff;font-size:.8rem;font-weight:700;text-align:center;box-shadow:0 14px 36px rgba(124,58,237,.55);animation:toastIn .32s cubic-bezier(.22,1,.36,1) both}
+.toast.ok{background:linear-gradient(140deg,#34d399,#0f8f68)}
+.toast.err{background:linear-gradient(140deg,#f87171,#b91c1c)}
+@keyframes toastIn{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
+.toast.out{animation:toastOut .28s ease forwards}
+@keyframes toastOut{to{opacity:0;transform:translateY(10px) scale(.96)}}
+
+.intro{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .45s ease}
+.intro.out{opacity:0;pointer-events:none}
+.intro .logo{font:900 clamp(2rem,12vw,3.4rem)/1 var(--display);letter-spacing:.18em;text-transform:uppercase;background:linear-gradient(90deg,#7c3aed,#c084fc 45%,#fff 78%,#a855f7);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.4s linear infinite, logoIn .7s cubic-bezier(.22,1,.36,1) both;text-shadow:0 0 60px rgba(168,85,247,.65)}
+@keyframes logoIn{from{opacity:0;transform:scale(.9);letter-spacing:.5em}to{opacity:1;transform:none}}
+.intro .bar{width:min(180px,52vw);height:3px;border-radius:99px;background:rgba(168,85,247,.18);overflow:hidden}
+.intro .bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,transparent,#c084fc,transparent);animation:load 1.2s ease-in-out infinite}
+@keyframes load{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
+.intro .skip{position:absolute;top:max(16px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.55);color:#fff;font:800 .76rem var(--body);letter-spacing:.05em;cursor:pointer}
+.intro .skip:active{transform:scale(.93)}
+body.introing{overflow:hidden}
+
+@media(min-width:600px){.wrap{padding-top:6px}.grid{gap:16px}.sheet{border-radius:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body class="introing">
+
+<div class="intro" id="intro">
+  <button class="skip" id="skipIntro">Lewati</button>
+  <div class="logo">MIKIE</div>
+  <div class="bar"><i></i></div>
+</div>
+
+<div class="wrap">
+
+  <header>
+    <div style="min-width:0">
+      <h1 class="brand">MIKIE ★</h1>
+      <p class="tag">Katalog produk digital Android &amp; iOS</p>
+    </div>
+    <button class="burger" id="burger" aria-expanded="false" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="menu" id="menu" aria-label="Menu utama">
+      <a class="btn" id="menuChannel" href="#" target="_blank" rel="noopener">Saluran WhatsApp</a>
+      <a class="btn" id="menuGroup" href="#" target="_blank" rel="noopener">Grup WhatsApp</a>
+      <a class="btn" id="menuTikTok" href="#" target="_blank" rel="noopener">TikTok Saya</a>
+      <button class="btn ghost" id="menuReseller">🤝 Jadi Reseller</button>
+      <button class="btn ghost" id="menuSettings">⚙ Pengaturan Toko</button>
+      <button class="btn ghost" id="menuDev" style="border-color:rgba(255,120,140,.4);color:#ffb4b4">🔐 Dev Panel</button>
+    </nav>
+  </header>
+
+  <div class="ref-banner" id="refBanner" hidden>
+    <span>🎁 Kamu masuk lewat reseller <b id="refBannerCode">—</b></span>
+  </div>
+
+  <div class="search">
+    <input id="q" type="search" placeholder="Cari produk…" autocomplete="off" enterkeyhint="search">
+  </div>
+
+  <div class="chips" id="chips" role="group" aria-label="Filter kategori"></div>
+
+  <div class="grid" id="grid"></div>
+
+  <section class="info">
+    <h2>Cara Order</h2>
+    <ol class="steps">
+      <li>Pilih produk, tekan <b>Lihat Harga</b>, lalu pilih durasi paket.</li>
+      <li>Isi nama dan nomor WhatsApp, lalu lanjut ke pembayaran.</li>
+      <li>Scan QRIS dan bayar sesuai total yang tertera.</li>
+      <li>Kirim screenshot bukti bayar beserta kode pesanan ke admin lewat WhatsApp.</li>
+    </ol>
+
+    <h2>FAQ</h2>
+    <div class="faq">
+      <details>
+        <summary>Metode pembayaran apa yang tersedia?</summary>
+        <p>Pembayaran lewat QRIS. Bisa dari semua e-wallet dan mobile banking yang mendukung QRIS.</p>
+      </details>
+      <details>
+        <summary>Setelah bayar, apa yang harus dilakukan?</summary>
+        <p>Kirim screenshot bukti bayar dan kode pesanan ke admin lewat WhatsApp. Admin akan memproses pesanan Anda.</p>
+      </details>
+      <details>
+        <summary>Apa beda Root dan No Root?</summary>
+        <p>Produk No Root bisa dipakai di perangkat biasa. Produk Root Only hanya untuk perangkat Android yang sudah di-root.</p>
+      </details>
+      <details>
+        <summary>Sudah bayar tapi belum diproses?</summary>
+        <p>Hubungi admin lewat tombol Chat Admin dan sebutkan kode pesanan Anda.</p>
+      </details>
+      <details>
+        <summary>Bisa jualan di sini?</summary>
+        <p>Bisa. Buka menu ☰ → <b>Jadi Reseller</b>, daftar, lalu bagikan link kamu. Komisi masuk otomatis ke saldo.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>© MIKIE — Produk Digital ★ Pembayaran QRIS</footer>
+
+</div>
+
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+  Chat Admin
+</a>
+
+<!-- ============ MODAL: HARGA ============ -->
+<div class="modal" id="modalPrice">
+  <div class="sheet">
+    <h3 id="priceTitle">Daftar Harga</h3>
+    <p class="noprice" id="priceNote" hidden></p>
+    <div id="priceRows"></div>
+    <button class="btn close" data-close="modalPrice">Tutup</button>
+  </div>
+</div>
+
+<!-- ============ MODAL: ORDER ============ -->
+<div class="modal" id="modalOrder">
+  <div class="sheet order-sheet">
+    <h3 id="orderTitle">Detail Pemesanan</h3>
+
+    <div id="orderStep1">
+      <p class="sub" id="orderProductName">—</p>
+
+      <label for="orderDur">Durasi Paket</label>
+      <select id="orderDur"></select>
+
+      <label for="orderName">Nama</label>
+      <input id="orderName" type="text" maxlength="40" placeholder="Nama kamu" autocomplete="name">
+
+      <label for="orderWA">Nomor WhatsApp</label>
+      <input id="orderWA" type="tel" inputmode="numeric" maxlength="18" placeholder="08xxxxxxxxxx" autocomplete="tel">
+
+      <div class="total" id="orderTotal">Rp 0</div>
+      <p class="err" id="orderErr"></p>
+
+      <button class="btn block" id="btnNext">Lanjut ke Pembayaran</button>
+      <button class="btn ghost close" data-close="modalOrder">Batal</button>
+    </div>
+
+    <div id="orderStep2" hidden>
+      <p class="sub" id="payProductName">—</p>
+
+      <div class="order-code">
+        <small>Kode Pesanan</small>
+        <span id="orderCode">MX-000000</span>
+      </div>
+
+      <p class="pay-total" id="payTotal">Rp 0</p>
+      <p class="pay-note" id="payNote">Scan QRIS di atas, bayar sesuai total, lalu kirim screenshot bukti pembayaran beserta kode pesanan ke admin.</p>
+
+      <div id="qrSlot"></div>
+
+      <a class="btn block" id="btnSendProof" href="#" target="_blank" rel="noopener">Kirim Bukti via WhatsApp</a>
+      <button class="btn ghost block" id="btnCopyCode" style="margin-top:10px">Salin Kode Pesanan</button>
+      <button class="btn ghost close" id="btnBack" style="margin-top:10px">Kembali</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL: SETTINGS ============ -->
+<div class="modal" id="modalSettings">
+  <div class="sheet">
+    <h3>⚙ Pengaturan Toko</h3>
+
+    <div class="settings-sec">
+      <div class="settings-sec-title"><span class="num">1</span> WhatsApp Admin</div>
+      <label for="setWA">Nomor WhatsApp Admin</label>
+      <input id="setWA" type="tel" inputmode="numeric" placeholder="6281234567890">
+      <div class="hint">Format internasional tanpa +. Contoh: <b>6281234567890</b></div>
+
+      <label for="setChannel">Link Saluran WhatsApp</label>
+      <input id="setChannel" type="text" placeholder="https://whatsapp.com/channel/...">
+      <div class="hint">Tampil di menu <b>☰ → Saluran WhatsApp</b>.</div>
+
+      <label for="setGroup">Link Grup WhatsApp</label>
+      <input id="setGroup" type="text" placeholder="https://chat.whatsapp.com/...">
+      <div class="hint">Tampil di menu <b>☰ → Grup WhatsApp</b>.</div>
+    </div>
+
+    <div class="settings-sec">
+      <div class="settings-sec-title"><span class="num">2</span> QRIS Pembayaran</div>
+
+      <div class="qris-preview" id="qrisPreview">
+        <div class="qris-preview-empty" id="qrisPreviewEmpty">Belum<br>ada QRIS</div>
+        <img id="qrisPreviewImg" class="qris-preview-img" style="display:none" alt="QRIS preview">
+        <div class="qris-preview-info">
+          <b id="qrisPreviewStatus">QRIS belum diatur</b>
+          <span id="qrisPreviewDetail">Tempel URL atau upload file gambar QRIS di bawah.</span>
+        </div>
+      </div>
+
+      <label for="setQR">URL Gambar QRIS</label>
+      <input id="setQR" type="text" placeholder="https://.../qris.png">
+      <div class="hint">Tempel link gambar QRIS (dari imgur, postimages, dll).</div>
+
+      <label for="setQRFile">Atau Upload File QRIS</label>
+      <input id="setQRFile" type="file" accept="image/*">
+      <div class="hint">Gambar disimpan sebagai base64 di browser ini. Kalah prioritas dibanding URL.</div>
+
+      <button class="btn sm ghost" id="btnClearQR" style="margin-top:8px;width:100%">Hapus QRIS</button>
+    </div>
+
+    <div class="settings-sec">
+      <div class="settings-sec-title"><span class="num">3</span> TikTok</div>
+      <label for="setTT">Link Profil TikTok</label>
+      <input id="setTT" type="text" placeholder="https://tiktok.com/@username">
+      <div class="hint">Tampil di menu <b>☰ → TikTok Saya</b>.</div>
+    </div>
+
+    <div class="settings-sec">
+      <div class="settings-sec-title"><span class="num">4</span> Kode Pesanan</div>
+      <label for="setPrefix">Prefix Kode Pesanan</label>
+      <input id="setPrefix" type="text" maxlength="6" placeholder="MX">
+      <div class="hint">Kode dibuat otomatis: <b>PREFIX-XXXXXX</b>. Kosong = default <b>MX</b>.</div>
+    </div>
+
+    <div class="settings-sec">
+      <div class="settings-sec-title">
+        <span class="num">5</span> Katalog Produk
+        <span class="cnt" id="prodCountLabel">0 produk</span>
+      </div>
+      <div class="plist" id="settingsProdList"></div>
+      <div class="settings-actions" style="margin-top:6px">
+        <button class="btn sm" id="btnAddProd" style="flex:2">+ Tambah Produk</button>
+        <button class="btn sm ghost" id="btnResetProd" style="flex:1">Reset</button>
+      </div>
+      <div class="hint" style="margin-top:10px">Perubahan produk langsung tampil di halaman utama. Data tersimpan di browser ini.</div>
+    </div>
+
+    <div class="settings-actions">
+      <button class="btn" id="btnSaveSettings">Simpan</button>
+      <button class="btn danger" id="btnResetSettings">Reset</button>
+    </div>
+    <button class="btn ghost close" data-close="modalSettings" style="margin-top:12px">Tutup</button>
+
+    <div class="settings-note">
+      <b>Catatan:</b> Semua pengaturan + produk tersimpan di <b>localStorage</b> perangkat ini. Kalau buka di HP lain, atur ulang dari sini.
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL: PRODUCT EDITOR ============ -->
+<div class="modal" id="modalProduct">
+  <div class="sheet prod-modal">
+    <h3 id="prodModalTitle">Tambah Produk</h3>
+
+    <div class="prod-sec-label first">Info Produk</div>
+
+    <label for="prodNama">Nama Produk</label>
+    <input id="prodNama" type="text" maxlength="40" placeholder="mis. WOLF CHEAT APK MOD">
+
+    <div class="prod-grid" style="margin-top:11px">
+      <div class="pf">
+        <label for="prodKat">Kategori</label>
+        <input id="prodKat" type="text" maxlength="14" placeholder="APK / WIRE / PANEL">
+      </div>
+      <div class="pf">
+        <label for="prodEmoji">Ikon (emoji)</label>
+        <input id="prodEmoji" type="text" maxlength="8" placeholder="🐺">
+      </div>
+    </div>
+
+    <div class="prod-grid" style="margin-top:11px">
+      <div class="pf">
+        <label for="prodBadge">Badge (opsional)</label>
+        <input id="prodBadge" type="text" maxlength="14" placeholder="TERLARIS">
+      </div>
+      <div class="pf">
+        <label for="prodPlat">Platform</label>
+        <input id="prodPlat" type="text" maxlength="24" placeholder="Android + iOS">
+      </div>
+    </div>
+
+    <div class="prod-sec-label">Warna Cover (gradient)</div>
+
+    <div class="prod-grid">
+      <div class="pf">
+        <label for="prodColor1">Warna 1</label>
+        <input id="prodColor1" type="color" value="#7c3aed">
+      </div>
+      <div class="pf">
+        <label for="prodColor2">Warna 2</label>
+        <input id="prodColor2" type="color" value="#2e1065">
+      </div>
+    </div>
+
+    <div class="prod-sec-label">Harga per Durasi (kosongkan = tidak ditampilkan)</div>
+
+    <div class="prod-grid prices">
+      <div class="pf">
+        <label for="price_d1">1 Hari</label>
+        <input id="price_d1" type="number" min="0" step="500" placeholder="0">
+      </div>
+      <div class="pf">
+        <label for="price_d3">3 Hari</label>
+        <input id="price_d3" type="number" min="0" step="500" placeholder="0">
+      </div>
+      <div class="pf">
+        <label for="price_d7">7 Hari</label>
+        <input id="price_d7" type="number" min="0" step="500" placeholder="0">
+      </div>
+      <div class="pf">
+        <label for="price_d15">15 Hari</label>
+        <input id="price_d15" type="number" min="0" step="500" placeholder="0">
+      </div>
+      <div class="pf">
+        <label for="price_d30">30 Hari</label>
+        <input id="price_d30" type="number" min="0" step="500" placeholder="0">
+      </div>
+      <div class="pf">
+        <label for="price_perm">Permanent</label>
+        <input id="price_perm" type="number" min="0" step="500" placeholder="0">
+      </div>
+    </div>
+
+    <p class="err" id="prodErr"></p>
+
+    <button class="btn block" id="btnSaveProd">Simpan Produk</button>
+    <button class="btn ghost block" id="btnDeleteProd" style="margin-top:10px;background:rgba(248,113,113,.14);border-color:rgba(248,113,113,.4);color:#ffb4b4;display:none">Hapus Produk</button>
+    <button class="btn ghost block" id="btnCancelProd" style="margin-top:10px">Batal</button>
+  </div>
+</div>
+
+<!-- ============ MODAL: RESELLER ============ -->
+<div class="modal" id="modalReseller">
+  <div class="sheet">
+    <h3>🤝 Reseller</h3>
+
+    <div id="resellerAuth">
+      <div class="res-tabs">
+        <button class="res-tab active" type="button" data-tab="register">Daftar</button>
+        <button class="res-tab" type="button" data-tab="login">Masuk</button>
+      </div>
+
+      <div id="resTabRegister">
+        <label for="resRegName">Nama Reseller</label>
+        <input id="resRegName" type="text" maxlength="30" placeholder="Nama kamu">
+        <label for="resRegWA">Nomor WhatsApp</label>
+        <input id="resRegWA" type="tel" inputmode="numeric" maxlength="18" placeholder="08xxxxxxxxxx">
+        <p class="err" id="resRegErr"></p>
+        <button class="btn block" id="btnResRegister">Daftar Jadi Reseller</button>
+        <div class="settings-note" style="margin-top:14px">
+          <b>Info:</b> Dapat komisi <b id="resPctInfo">5%</b> dari setiap penjualan lewat link kamu. Saldo masuk otomatis, pencairan hubungi admin.
+        </div>
+      </div>
+
+      <div id="resTabLogin" hidden>
+        <label for="resLoginCode">Kode Reseller</label>
+        <input id="resLoginCode" type="text" maxlength="20" placeholder="R-XXXXXX">
+        <p class="err" id="resLoginErr"></p>
+        <button class="btn block" id="btnResLogin">Masuk</button>
+      </div>
+    </div>
+
+    <div id="resellerPanel" hidden>
+      <div class="res-head">
+        <div>
+          <div class="res-name" id="resName">—</div>
+          <div class="res-code" id="resCode">R-XXXXXX</div>
+        </div>
+        <button class="btn sm ghost" id="btnResLogout">Keluar</button>
+      </div>
+
+      <div class="res-balance-card">
+        <div class="res-balance-label">Saldo Kamu</div>
+        <div class="res-balance-amount" id="resBalance">Rp 0</div>
+      </div>
+
+      <div class="res-stats">
+        <div class="res-stat">
+          <div class="res-stat-num" id="resSales">Rp 0</div>
+          <div class="res-stat-label">Total Penjualan</div>
+        </div>
+        <div class="res-stat">
+          <div class="res-stat-num" id="resOrders">0</div>
+          <div class="res-stat-label">Jumlah Order</div>
+        </div>
+      </div>
+
+      <label>Link Jualan Kamu</label>
+      <div class="res-link-box">
+        <input id="resLink" type="text" readonly>
+        <button class="btn sm" id="btnResCopyLink">Salin</button>
+      </div>
+
+      <div class="prod-sec-label">Riwayat Komisi</div>
+      <div id="resHistory" class="plist"></div>
+
+      <div class="settings-note">
+        <b>Cara kerja:</b> Bagikan link di atas ke orang lain. Setiap order lewat link itu, komisi masuk otomatis ke saldo kamu. Pencairan saldo hubungi admin.
+      </div>
+    </div>
+
+    <button class="btn ghost close" data-close="modalReseller" style="margin-top:12px">Tutup</button>
+  </div>
+</div>
+
+<!-- ============ MODAL: DEV PANEL ============ -->
+<div class="modal" id="modalDev">
+  <div class="sheet">
+    <h3>🔐 Dev Panel</h3>
+
+    <div id="devGate">
+      <label for="devPinInput">PIN Dev</label>
+      <input id="devPinInput" type="password" maxlength="20" placeholder="Masukkan PIN dev">
+      <p class="err" id="devPinErr"></p>
+      <button class="btn block" id="btnDevUnlock">Buka</button>
+      <button class="btn ghost close" data-close="modalDev" style="margin-top:10px">Batal</button>
+    </div>
+
+    <div id="devContent" hidden>
+
+      <div class="settings-sec">
+        <div class="settings-sec-title"><span class="num">A</span> Kategori Produk (Chip Filter)</div>
+        <div id="devCatList"></div>
+        <div class="dev-add-row">
+          <input id="devCatNew" type="text" maxlength="14" placeholder="Kategori baru...">
+          <button class="btn sm" id="btnDevCatAdd">+</button>
+        </div>
+        <button class="btn sm block" id="btnDevCatSave" style="margin-top:10px">Simpan Kategori</button>
+        <div class="hint" style="margin-top:8px">Rename kategori akan otomatis mengubah kategori produk yang lama.</div>
+      </div>
+
+      <div class="settings-sec">
+        <div class="settings-sec-title"><span class="num">B</span> Komisi Reseller</div>
+        <label for="devCommPct">Persentase Komisi Reseller (%)</label>
+        <input id="devCommPct" type="number" min="0" max="90" step="1" placeholder="5">
+        <div class="hint">Reseller dapat <b>X%</b>, kamu (dev) dapat sisanya. Default 5%.</div>
+        <button class="btn sm block" id="btnDevSaveComm" style="margin-top:10px">Simpan Komisi</button>
+      </div>
+
+      <div class="settings-sec">
+        <div class="settings-sec-title">
+          <span class="num">C</span> Reseller Terdaftar
+          <span class="cnt" id="devResCount">0</span>
+        </div>
+        <div class="plist" id="devResList"></div>
+      </div>
+
+      <div class="settings-sec">
+        <div class="settings-sec-title"><span class="num">D</span> Statistik</div>
+        <div class="dev-stat-grid">
+          <div class="dev-stat">
+            <div class="dev-stat-num" id="devStatOrders">0</div>
+            <div class="dev-stat-label">Total Order</div>
+          </div>
+          <div class="dev-stat">
+            <div class="dev-stat-num" id="devStatRevenue">Rp 0</div>
+            <div class="dev-stat-label">Omzet</div>
+          </div>
+          <div class="dev-stat">
+            <div class="dev-stat-num" id="devStatCommission">Rp 0</div>
+            <div class="dev-stat-label">Komisi Reseller</div>
+          </div>
+          <div class="dev-stat">
+            <div class="dev-stat-num" id="devStatNet">Rp 0</div>
+            <div class="dev-stat-label">Pendapatan Dev</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-sec">
+        <div class="settings-sec-title"><span class="num">E</span> Ganti PIN Dev</div>
+        <label for="devPinOld">PIN Lama</label>
+        <input id="devPinOld" type="password" maxlength="20" placeholder="PIN lama">
+        <label for="devPinNew">PIN Baru</label>
+        <input id="devPinNew" type="password" maxlength="20" placeholder="PIN baru">
+        <button class="btn sm block" id="btnDevSavePin" style="margin-top:10px">Ganti PIN</button>
+      </div>
+
+      <div class="settings-note">
+        <b>Dev-only:</b> Kategori &amp; komisi hanya bisa diubah dari panel ini (PIN protected). Reseller &amp; statistik tersimpan di <b>localStorage</b> browser ini.
+      </div>
+
+      <button class="btn ghost close" data-close="modalDev" style="margin-top:12px">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   DEFAULT CONFIG
+   ============================================================ */
+const DEFAULT_CONFIG = {
+  wa: "6281234567890",
+  qris: "",
+  qrisKind: "url",
+  channel: "https://whatsapp.com/channel/",
+  group: "https://chat.whatsapp.com/",
+  tiktok: "https://tiktok.com/@username",
+  prefix: "MX",
+  commissionPct: 5,
+  devPin: "6767",
+  categories: ["APK","WIRE","PANEL","ROOT"],
+};
+
+const LS_KEY = "mikie_store_config_v2";
+const LS_PRODUCTS = "mikie_products_v1";
+const LS_RESELLERS = "mikie_resellers_v1";
+const LS_ORDERS = "mikie_orders_v1";
+const LS_SESSION = "mikie_reseller_session";
+
+const DUR = [
+  { k: "d1",  label: "1 Hari" },
+  { k: "d3",  label: "3 Hari" },
+  { k: "d7",  label: "7 Hari" },
+  { k: "d15", label: "15 Hari" },
+  { k: "d30", label: "30 Hari" },
+  { k: "perm",label: "Permanent" },
+];
+
+const DEFAULT_PRODUCTS = [
+  { nama:"WOLF CHEAT APK MOD", kat:"APK", emoji:"🐺", badge:"TERLARIS", plat:"Android + iOS", c:["#7c3aed","#2e1065"], harga:{d1:15000,d3:35000,d7:60000,d15:100000,d30:150000,perm:250000} },
+  { nama:"VYRTX WIRE", kat:"WIRE", emoji:"⚡", badge:"TERLARIS", plat:"Android + iOS", c:["#a855f7","#3b0764"], harga:{d1:20000,d3:45000,d7:80000,d15:130000,d30:200000,perm:300000} },
+  { nama:"LEGEND WIRE", kat:"WIRE", emoji:"🔥", badge:"TERLARIS", plat:"Android + iOS", c:["#c084fc","#4c1d95"], harga:{d1:20000,d3:45000,d7:80000,d15:130000,d30:200000,perm:300000} },
+  { nama:"REZZX", kat:"WIRE", emoji:"💎", badge:"TERLARIS", plat:"Android + iOS", c:["#8b5cf6","#1e1b4b"], harga:{d1:18000,d3:40000,d7:70000,d15:120000,d30:180000,perm:280000} },
+  { nama:"PHANTOM", kat:"APK", emoji:"👻", badge:"", plat:"Android + iOS", c:["#a78bfa","#2e1065"], harga:{d1:18000,d3:40000,d7:70000,d15:120000,d30:180000,perm:280000} },
+  { nama:"XREG", kat:"APK", emoji:"🎯", badge:"TERLARIS", plat:"Android + iOS", c:["#9333ea","#312e81"], harga:{d1:15000,d3:32000,d7:55000,d15:95000,d30:140000,perm:230000} },
+  { nama:"AIM HACK", kat:"APK", emoji:"🎯", badge:"", plat:"Android", c:["#7c3aed","#1e1b4b"], harga:{d1:12000,d3:28000,d7:50000,d15:85000,d30:130000,perm:200000} },
+  { nama:"BALA MOD", kat:"APK", emoji:"💥", badge:"", plat:"Android + iOS", c:["#a855f7","#3b0764"], harga:{d1:15000,d3:35000,d7:60000,d15:100000,d30:150000,perm:250000} },
+  { nama:"MYTH PANEL", kat:"PANEL", emoji:"🛡", badge:"", plat:"Android + iOS", c:["#c084fc","#4c1d95"], harga:{d1:25000,d3:55000,d7:95000,d15:160000,d30:250000,perm:400000} },
+  { nama:"ZREX PANEL", kat:"PANEL", emoji:"⚙", badge:"", plat:"Android + iOS", c:["#8b5cf6","#2e1065"], harga:{d1:25000,d3:55000,d7:95000,d15:160000,d30:250000,perm:400000} },
+  { nama:"ZYRO PANEL", kat:"PANEL", emoji:"🧩", badge:"", plat:"Android", c:["#9333ea","#1e1b4b"], harga:{d1:22000,d3:48000,d7:85000,d15:145000,d30:220000,perm:350000} },
+  { nama:"SILENT CHEAT ROOT", kat:"ROOT", emoji:"🔒", badge:"", plat:"Android Root Only", c:["#a855f7","#3b0764"], harga:{d1:30000,d3:65000,d7:110000,d15:180000,d30:280000,perm:450000} },
+  { nama:"SILENT CHEAT APK MOD", kat:"APK", emoji:"🔓", badge:"", plat:"Android + iOS", c:["#7c3aed","#2e1065"], harga:{d1:25000,d3:55000,d7:95000,d15:160000,d30:250000,perm:400000} },
+  { nama:"BR MODS", kat:"APK", emoji:"🧨", badge:"", plat:"Android", c:["#c084fc","#4c1d95"], harga:{d1:12000,d3:28000,d7:50000,d15:85000,d30:130000,perm:200000} },
+  { nama:"PATO APK MOD", kat:"APK", emoji:"🦆", badge:"", plat:"Android", c:["#a78bfa","#312e81"], harga:{d1:12000,d3:28000,d7:50000,d15:85000,d30:130000,perm:200000} },
+  { nama:"HG PROXY", kat:"APK", emoji:"🌐", badge:"", plat:"Android", c:["#8b5cf6","#1e1b4b"], harga:{d1:15000,d3:35000,d7:60000,d15:100000,d30:150000,perm:250000} },
+  { nama:"HG APK MOD", kat:"APK", emoji:"📡", badge:"TERLARIS", plat:"Android + iOS", c:["#9333ea","#2e1065"], harga:{d1:18000,d3:40000,d7:70000,d15:120000,d30:180000,perm:280000} },
+  { nama:"DRIP WIRE", kat:"WIRE", emoji:"💧", badge:"", plat:"Android", c:["#7c3aed","#312e81"], harga:{d1:20000,d3:45000,d7:80000,d15:130000,d30:200000,perm:300000} },
+  { nama:"DRIP CLIENT", kat:"APK", emoji:"📱", badge:"", plat:"Android + iOS", c:["#a855f7","#3b0764"], harga:{d1:18000,d3:40000,d7:70000,d15:120000,d30:180000,perm:280000} },
+];
+
+const $ = function(id){ return document.getElementById(id); };
+const rupiah = function(n){ return "Rp " + Number(n || 0).toLocaleString("id-ID"); };
+const esc = function(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+};
+function clone(x){ return JSON.parse(JSON.stringify(x)); }
+function toast(msg, type){
+  const wrap = $("toastWrap");
+  const el = document.createElement("div");
+  el.className = "toast" + (type ? " " + type : "");
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(function(){
+    el.classList.add("out");
+    setTimeout(function(){ el.remove(); }, 300);
+  }, 2300);
+}
+
+/* ============================================================
+   CONFIG LOAD/SAVE
+   ============================================================ */
+function loadConfig(){
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; }
+  catch(_) { saved = {}; }
+  const merged = Object.assign({}, DEFAULT_CONFIG, saved);
+  if(!Array.isArray(merged.categories) || merged.categories.length === 0){
+    merged.categories = DEFAULT_CONFIG.categories.slice();
+  }
+  if(typeof merged.commissionPct !== "number") merged.commissionPct = 5;
+  if(!merged.devPin) merged.devPin = "6767";
+  return merged;
+}
+function saveConfig(cfg){ localStorage.setItem(LS_KEY, JSON.stringify(cfg)); }
+
+let CFG = loadConfig();
+
+function applyConfig(){
+  $("fab").href = "https://wa.me/" + CFG.wa;
+  $("menuChannel").href = CFG.channel || "#";
+  $("menuGroup").href = CFG.group || "#";
+  $("menuTikTok").href = CFG.tiktok || "#";
+  $("resPctInfo").textContent = Number(CFG.commissionPct || 0) + "%";
+}
+
+/* ============================================================
+   PRODUCTS
+   ============================================================ */
+function loadProducts(){
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(LS_PRODUCTS) || "null"); }
+  catch(_) { saved = null; }
+  if(Array.isArray(saved)) return saved.map(normalizeProduct);
+  return clone(DEFAULT_PRODUCTS).map(normalizeProduct);
+}
+function saveProducts(list){ localStorage.setItem(LS_PRODUCTS, JSON.stringify(list)); }
+function normalizeProduct(p){
+  if(!p || typeof p !== "object") p = {};
+  const harga = {};
+  DUR.forEach(function(d){
+    const v = Number(p.harga && p.harga[d.k]);
+    if(v > 0) harga[d.k] = v;
+  });
+  const c = Array.isArray(p.c) && p.c.length >= 2 ? [String(p.c[0]), String(p.c[1])] : ["#7c3aed","#2e1065"];
+  return {
+    nama: String(p.nama || "").trim() || "Tanpa Nama",
+    kat: String(p.kat || "").trim() || "LAINNYA",
+    emoji: String(p.emoji || "📦").slice(0, 8),
+    badge: String(p.badge || "").trim(),
+    plat: String(p.plat || "Android + iOS").trim(),
+    c: c,
+    harga: harga,
+  };
+}
+
+let PRODUCTS = loadProducts();
+
+/* ============================================================
+   RESELLERS + ORDERS
+   ============================================================ */
+function loadResellers(){
+  try { return JSON.parse(localStorage.getItem(LS_RESELLERS) || "[]") || []; }
+  catch(_) { return []; }
+}
+function saveResellers(list){ localStorage.setItem(LS_RESELLERS, JSON.stringify(list)); }
+
+function loadOrders(){
+  try { return JSON.parse(localStorage.getItem(LS_ORDERS) || "[]") || []; }
+  catch(_) { return []; }
+}
+function saveOrders(list){ localStorage.setItem(LS_ORDERS, JSON.stringify(list)); }
+
+let RESELLERS = loadResellers();
+let ORDERS = loadOrders();
+
+function genResellerCode(){
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let s = "";
+  for(let i = 0; i < 6; i++) s += chars.charAt(Math.floor(Math.random() * chars.length));
+  return "R-" + s;
+}
+function findReseller(code){
+  if(!code) return null;
+  const c = String(code).trim().toUpperCase();
+  for(let i = 0; i < RESELLERS.length; i++){
+    if(RESELLERS[i].code === c) return RESELLERS[i];
+  }
+  return null;
+}
+
+let sessionCode = "";
+try { sessionCode = localStorage.getItem(LS_SESSION) || ""; } catch(_) {}
+function currentReseller(){
+  if(!sessionCode) return null;
+  return findReseller(sessionCode);
+}
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const state = { q: "", kat: "SEMUA", refCode: null };
+let order = { product: null, durKey: null, durLabel: null, nama: "", wa: "", code: "", recorded: false };
+
+/* ref from URL */
+(function(){
+  try {
+    const params = new URLSearchParams(location.search);
+    const ref = (params.get("ref") || "").trim().toUpperCase();
+    if(ref && findReseller(ref)){
+      state.refCode = ref;
+      $("refBanner").hidden = false;
+      $("refBannerCode").textContent = ref;
+    }
+  } catch(_) {}
+})();
+
+/* ============================================================
+   MODAL OPEN/CLOSE
+   ============================================================ */
+function openModal(id){
+  $(id).classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeModal(id){
+  $(id).classList.remove("open");
+  document.body.style.overflow = "";
+}
+document.querySelectorAll("[data-close]").forEach(function(btn){
+  btn.addEventListener("click", function(){ closeModal(btn.dataset.close); });
+});
+document.querySelectorAll(".modal").forEach(function(m){
+  m.addEventListener("click", function(e){ if(e.target === m) closeModal(m.id); });
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape"){
+    document.querySelectorAll(".modal.open").forEach(function(m){ closeModal(m.id); });
+  }
+});
+
+/* ============================================================
+   HEADER MENU
+   ============================================================ */
+const burger = $("burger");
+const menu = $("menu");
+
+burger.addEventListener("click", function(){
+  const open = menu.classList.toggle("open");
+  burger.setAttribute("aria-expanded", open ? "true" : "false");
+});
+document.addEventListener("click", function(e){
+  if(!menu.classList.contains("open")) return;
+  if(menu.contains(e.target) || burger.contains(e.target)) return;
+  menu.classList.remove("open");
+  burger.setAttribute("aria-expanded", "false");
+});
+function closeMenu(){
+  menu.classList.remove("open");
+  burger.setAttribute("aria-expanded", "false");
+}
+
+/* ============================================================
+   CHIPS
+   ============================================================ */
+function getCategories(){
+  const base = Array.isArray(CFG.categories) ? CFG.categories.slice() : [];
+  const extra = [];
+  PRODUCTS.forEach(function(p){
+    if(p.kat && base.indexOf(p.kat) === -1 && extra.indexOf(p.kat) === -1) extra.push(p.kat);
+  });
+  return ["SEMUA"].concat(base, extra);
+}
+
+function renderChips(){
+  const box = $("chips");
+  const cats = getCategories();
+  if(cats.indexOf(state.kat) === -1) state.kat = "SEMUA";
+  box.innerHTML = "";
+  cats.forEach(function(cat){
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.type = "button";
+    b.textContent = cat;
+    b.setAttribute("aria-pressed", cat === state.kat ? "true" : "false");
+    b.addEventListener("click", function(){
+      state.kat = cat;
+      renderChips();
+      renderGrid();
+    });
+    box.appendChild(b);
+  });
+}
+
+/* ============================================================
+   GRID
+   ============================================================ */
+function cardHTML(p, idx){
+  const badge = p.badge ? '<span class="badge">' + esc(p.badge) + '</span>' : "";
+  const g1 = p.c[0] || "#7c3aed";
+  const g2 = p.c[1] || "#2e1065";
+  return '' +
+    '<article class="card reveal" data-idx="' + idx + '" tabindex="0" role="button" aria-label="Lihat harga ' + esc(p.nama) + '">' +
+      '<div class="cover" style="background:linear-gradient(150deg,' + g1 + ',' + g2 + ')">' +
+        badge +
+        '<div class="glow"></div>' +
+        '<span class="em">' + esc(p.emoji) + '</span>' +
+      '</div>' +
+      '<div class="eyebrow">' + esc(p.kat) + '</div>' +
+      '<h2>' + esc(p.nama) + '</h2>' +
+      '<div class="meta">' + esc(p.plat) + '</div>' +
+      '<button class="btn" type="button" data-act="harga" data-idx="' + idx + '">Lihat Harga</button>' +
+    '</article>';
+}
+
+function renderGrid(){
+  const grid = $("grid");
+  const q = state.q.trim().toLowerCase();
+  const list = [];
+  PRODUCTS.forEach(function(p, i){
+    if(state.kat !== "SEMUA" && p.kat !== state.kat) return;
+    if(q && p.nama.toLowerCase().indexOf(q) === -1) return;
+    list.push({ p: p, i: i });
+  });
+  if(list.length === 0){
+    grid.innerHTML = '<div class="empty">Belum ada produk yang cocok.<br>Coba kata kunci lain atau ubah filter.<br><br>Atur produk di menu <b>☰ → ⚙ Pengaturan Toko</b>.</div>';
+    return;
+  }
+  grid.innerHTML = list.map(function(it){ return cardHTML(it.p, it.i); }).join("");
+  const cards = grid.querySelectorAll(".card");
+  cards.forEach(function(el, i){
+    el.style.setProperty("--d", (i * 42) + "ms");
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ el.classList.add("in"); });
+    });
+  });
+}
+
+$("grid").addEventListener("click", function(e){
+  const btn = e.target.closest('[data-act="harga"]');
+  const card = e.target.closest(".card");
+  const target = btn || card;
+  if(!target) return;
+  const idx = target.getAttribute("data-idx");
+  if(idx == null) return;
+  openPrice(Number(idx));
+});
+$("grid").addEventListener("keydown", function(e){
+  if(e.key !== "Enter" && e.key !== " ") return;
+  const card = e.target.closest(".card");
+  if(!card) return;
+  e.preventDefault();
+  openPrice(Number(card.getAttribute("data-idx")));
+});
+
+$("q").addEventListener("input", function(e){
+  state.q = e.target.value;
+  renderGrid();
+});
+
+/* ============================================================
+   MODAL HARGA
+   ============================================================ */
+function openPrice(idx){
+  const p = PRODUCTS[idx];
+  if(!p) return;
+  $("priceTitle").textContent = p.nama;
+  const rows = $("priceRows");
+  rows.innerHTML = "";
+  let count = 0;
+  DUR.forEach(function(d){
+    const harga = p.harga[d.k];
+    if(!harga) return;
+    count++;
+    const row = document.createElement("div");
+    row.className = "row";
+    const dEl = document.createElement("div"); dEl.className = "d"; dEl.textContent = d.label;
+    const pEl = document.createElement("div"); pEl.className = "p"; pEl.textContent = rupiah(harga);
+    const btn = document.createElement("button");
+    btn.className = "btn"; btn.type = "button"; btn.textContent = "Pilih";
+    btn.addEventListener("click", function(){
+      closeModal("modalPrice");
+      openOrder(idx, d.k);
+    });
+    row.appendChild(dEl); row.appendChild(pEl); row.appendChild(btn);
+    rows.appendChild(row);
+  });
+  const note = $("priceNote");
+  if(count === 0){
+    note.hidden = false;
+    note.textContent = "Harga belum tersedia. Hubungi admin lewat WhatsApp.";
+  } else {
+    note.hidden = true; note.textContent = "";
+  }
+  openModal("modalPrice");
+}
+
+/* ============================================================
+   MODAL ORDER
+   ============================================================ */
+function openOrder(idx, durKey){
+  const p = PRODUCTS[idx];
+  if(!p) return;
+  order.product = p;
+  order.durKey = durKey || null;
+  order.code = "";
+  order.recorded = false;
+  $("orderProductName").textContent = p.nama;
+  const sel = $("orderDur");
+  sel.innerHTML = "";
+  DUR.forEach(function(d){
+    const harga = p.harga[d.k];
+    if(!harga) return;
+    const opt = document.createElement("option");
+    opt.value = d.k;
+    opt.textContent = d.label + " — " + rupiah(harga);
+    if(durKey && d.k === durKey) opt.selected = true;
+    sel.appendChild(opt);
+  });
+  if(!order.durKey) order.durKey = sel.value;
+  const last = localStorage.getItem("mikie_last_name");
+  if(last) $("orderName").value = last;
+  $("orderErr").textContent = "";
+  $("orderStep1").hidden = false;
+  $("orderStep2").hidden = true;
+  $("orderTitle").textContent = "Detail Pemesanan";
+  updateOrderTotal();
+  openModal("modalOrder");
+}
+
+function getSelectedDur(){
+  const sel = $("orderDur");
+  const key = sel.value;
+  let label = "";
+  DUR.forEach(function(d){ if(d.k === key) label = d.label; });
+  return { key: key, label: label };
+}
+function updateOrderTotal(){
+  if(!order.product) return;
+  const key = $("orderDur").value;
+  const harga = order.product.harga[key] || 0;
+  $("orderTotal").textContent = rupiah(harga);
+}
+$("orderDur").addEventListener("change", updateOrderTotal);
+
+function makeOrderCode(){
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let s = "";
+  for(let i = 0; i < 6; i++) s += chars.charAt(Math.floor(Math.random() * chars.length));
+  const prefix = (CFG.prefix || "MX").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0,6) || "MX";
+  return prefix + "-" + s;
+}
+
+$("btnNext").addEventListener("click", function(){
+  const nama = $("orderName").value.trim();
+  const wa = $("orderWA").value.replace(/[^0-9]/g, "");
+  const dur = getSelectedDur();
+  const err = $("orderErr");
+  err.textContent = "";
+  if(nama.length < 2){ err.textContent = "Nama minimal 2 karakter."; return; }
+  if(wa.length < 9){ err.textContent = "Nomor WhatsApp tidak valid."; return; }
+  if(!dur.key){ err.textContent = "Pilih durasi paket dulu."; return; }
+
+  order.nama = nama; order.wa = wa;
+  order.durKey = dur.key; order.durLabel = dur.label;
+  localStorage.setItem("mikie_last_name", nama);
+  const harga = order.product.harga[order.durKey] || 0;
+  order.code = makeOrderCode();
+
+  /* record + commission (only once per order) */
+  if(!order.recorded){
+    order.recorded = true;
+    const refCode = state.refCode || null;
+    const commPct = Number(CFG.commissionPct || 0);
+    const commission = (refCode && commPct > 0) ? Math.round(harga * commPct / 100) : 0;
+    const newOrder = {
+      code: order.code,
+      product: order.product.nama,
+      dur: order.durLabel,
+      total: harga,
+      ref: refCode,
+      commission: commission,
+      buyer: order.nama,
+      wa: order.wa,
+      ts: Date.now(),
+    };
+    ORDERS.push(newOrder);
+    if(ORDERS.length > 500) ORDERS = ORDERS.slice(-500);
+    saveOrders(ORDERS);
+    if(refCode && commission > 0){
+      const r = findReseller(refCode);
+      if(r){
+        r.balance = (Number(r.balance) || 0) + commission;
+        r.totalSales = (Number(r.totalSales) || 0) + harga;
+        r.orderCount = (Number(r.orderCount) || 0) + 1;
+        saveResellers(RESELLERS);
+      }
+    }
+  }
+
+  $("payProductName").textContent = order.product.nama + " — " + order.durLabel;
+  $("payTotal").textContent = rupiah(harga);
+  $("orderCode").textContent = order.code;
+  renderQRIS();
+
+  const msg =
+    "Halo Admin MIKIE, saya mau order:\n\n" +
+    "Produk : " + order.product.nama + "\n" +
+    "Durasi : " + order.durLabel + "\n" +
+    "Total  : " + rupiah(harga) + "\n" +
+    "Kode   : " + order.code + "\n" +
+    "Nama   : " + order.nama + "\n" +
+    "WA     : " + order.wa +
+    (state.refCode ? "\nReseller: " + state.refCode : "") + "\n\n" +
+    "Bukti pembayaran: (lampirkan screenshot QRIS di chat ini)";
+  $("btnSendProof").href = "https://wa.me/" + CFG.wa + "?text=" + encodeURIComponent(msg);
+
+  $("orderStep1").hidden = true;
+  $("orderStep2").hidden = false;
+  $("orderTitle").textContent = "Pembayaran QRIS";
+});
+
+function renderQRIS(){
+  const slot = $("qrSlot");
+  slot.innerHTML = "";
+  if(CFG.qris){
+    const img = document.createElement("img");
+    img.className = "qr";
+    img.src = CFG.qris;
+    img.alt = "QRIS";
+    img.onerror = function(){
+      slot.innerHTML = '<div class="qr-empty">Gambar QRIS gagal dimuat.<br>Setel ulang di menu ⚙ Pengaturan.</div>';
+    };
+    slot.appendChild(img);
+  } else {
+    slot.innerHTML = '<div class="qr-empty">QRIS belum diatur.<br>Buka menu <b>☰ → ⚙ Pengaturan Toko</b><br>lalu tempel URL atau upload gambar QRIS.</div>';
+  }
+}
+
+$("btnCopyCode").addEventListener("click", function(){
+  const text = $("orderCode").textContent;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){
+      toast("Kode " + text + " disalin.", "ok");
+    }).catch(function(){
+      toast("Gagal menyalin. Catat manual: " + text, "err");
+    });
+  } else {
+    toast("Kode: " + text + " — salin manual.", "ok");
+  }
+});
+
+$("btnBack").addEventListener("click", function(){
+  $("orderStep2").hidden = true;
+  $("orderStep1").hidden = false;
+  $("orderTitle").textContent = "Detail Pemesanan";
+});
+
+/* ============================================================
+   SETTINGS PANEL
+   ============================================================ */
+let pendingQrisFile = "";
+let pendingQrisClear = false;
+
+function renderQrisPreview(){
+  const img = $("qrisPreviewImg");
+  const empty = $("qrisPreviewEmpty");
+  const status = $("qrisPreviewStatus");
+  const detail = $("qrisPreviewDetail");
+  const src = pendingQrisFile || CFG.qris;
+  if(src){
+    img.src = src;
+    img.style.display = "";
+    empty.style.display = "none";
+    status.textContent = "QRIS siap dipakai";
+    const isFile = src.indexOf("data:") === 0;
+    detail.textContent = isFile
+      ? "Sumber: upload file (base64, tersimpan di browser)."
+      : "Sumber: URL gambar.";
+  } else {
+    img.style.display = "none";
+    empty.style.display = "";
+    status.textContent = "QRIS belum diatur";
+    detail.textContent = "Tempel URL atau upload file gambar QRIS di bawah.";
+  }
+}
+
+function openSettings(){
+  pendingQrisFile = "";
+  pendingQrisClear = false;
+
+  $("setWA").value = CFG.wa || "";
+  $("setChannel").value = CFG.channel || "";
+  $("setGroup").value = CFG.group || "";
+  $("setTT").value = CFG.tiktok || "";
+  $("setPrefix").value = CFG.prefix || "MX";
+
+  if(CFG.qris && CFG.qris.indexOf("data:") === 0){
+    $("setQR").value = "";
+    $("setQR").placeholder = "(pakai file terupload)";
+  } else {
+    $("setQR").value = CFG.qris || "";
+    $("setQR").placeholder = "https://.../qris.png";
+  }
+  $("setQRFile").value = "";
+  renderQrisPreview();
+  renderSettingsProdList();
+  openModal("modalSettings");
+}
+
+$("menuSettings").addEventListener("click", function(){
+  closeMenu();
+  openSettings();
+});
+
+$("setQRFile").addEventListener("change", function(e){
+  const f = e.target.files && e.target.files[0];
+  if(!f) return;
+  if(f.size > 1024 * 1024){
+    toast("File terlalu besar (maks 1MB).", "err");
+    $("setQRFile").value = "";
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = function(){
+    pendingQrisFile = reader.result;
+    $("setQR").value = "";
+    renderQrisPreview();
+    toast("File QRIS dimuat. Tekan Simpan.", "ok");
+  };
+  reader.onerror = function(){ toast("Gagal baca file.", "err"); };
+  reader.readAsDataURL(f);
+});
+
+$("setQR").addEventListener("input", function(){
+  if($("setQR").value.trim()){
+    pendingQrisFile = "";
+    renderQrisPreview();
+  }
+});
+
+$("btnClearQR").addEventListener("click", function(){
+  pendingQrisFile = "";
+  pendingQrisClear = true;
+  $("setQR").value = "";
+  $("setQRFile").value = "";
+  CFG.qris = "";
+  CFG.qrisKind = "url";
+  renderQrisPreview();
+  toast("QRIS dihapus (tekan Simpan untuk terapkan).", "ok");
+});
+
+$("btnSaveSettings").addEventListener("click", function(){
+  const wa = $("setWA").value.replace(/[^0-9]/g, "");
+  if(wa.length < 9){
+    toast("Nomor admin tidak valid.", "err");
+    return;
+  }
+  CFG.wa = wa;
+  CFG.channel = $("setChannel").value.trim();
+  CFG.group = $("setGroup").value.trim();
+  CFG.tiktok = $("setTT").value.trim();
+  CFG.prefix = ($("setPrefix").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0,6)) || "MX";
+
+  if(pendingQrisClear){
+    CFG.qris = "";
+    CFG.qrisKind = "url";
+  } else if(pendingQrisFile){
+    CFG.qris = pendingQrisFile;
+    CFG.qrisKind = "file";
+  } else {
+    const url = $("setQR").value.trim();
+    CFG.qris = url;
+    CFG.qrisKind = "url";
+  }
+
+  saveConfig(CFG);
+  applyConfig();
+  renderQRIS();
+  closeModal("modalSettings");
+  toast("Pengaturan disimpan.", "ok");
+});
+
+$("btnResetSettings").addEventListener("click", function(){
+  if(!confirm("Reset semua pengaturan (WA, QRIS, TikTok, dll) ke default? Produk, kategori, reseller TIDAK ikut di-reset.")) return;
+  const keep = {
+    categories: CFG.categories,
+    commissionPct: CFG.commissionPct,
+    devPin: CFG.devPin,
+  };
+  CFG = Object.assign({}, DEFAULT_CONFIG, keep);
+  saveConfig(CFG);
+  applyConfig();
+  renderQRIS();
+  openSettings();
+  toast("Pengaturan direset ke default.", "ok");
+});
+
+/* ============================================================
+   PRODUCT LIST IN SETTINGS
+   ============================================================ */
+function lowestPrice(p){
+  const vals = Object.keys(p.harga || {}).map(function(k){ return Number(p.harga[k]); }).filter(function(v){ return v > 0; });
+  if(!vals.length) return 0;
+  return Math.min.apply(null, vals);
+}
+
+function renderSettingsProdList(){
+  const box = $("settingsProdList");
+  $("prodCountLabel").textContent = PRODUCTS.length + " produk";
+  box.innerHTML = "";
+
+  if(PRODUCTS.length === 0){
+    const empty = document.createElement("div");
+    empty.className = "plist-empty";
+    empty.innerHTML = "Belum ada produk.<br>Tekan <b>+ Tambah Produk</b> untuk mulai.";
+    box.appendChild(empty);
+    return;
+  }
+
+  PRODUCTS.forEach(function(p, idx){
+    const row = document.createElement("div");
+    row.className = "prow";
+
+    const emo = document.createElement("div");
+    emo.className = "prow-emo";
+    emo.textContent = p.emoji || "📦";
+
+    const info = document.createElement("div");
+    info.className = "prow-info";
+    const nm = document.createElement("div");
+    nm.className = "prow-name";
+    nm.textContent = p.nama;
+    const sub = document.createElement("div");
+    sub.className = "prow-sub";
+    const lp = lowestPrice(p);
+    sub.textContent = p.kat + " · " + p.plat + " · " + (lp > 0 ? rupiah(lp) + "+" : "Belum ada harga");
+    info.appendChild(nm); info.appendChild(sub);
+
+    const edit = document.createElement("button");
+    edit.className = "prow-btn";
+    edit.type = "button";
+    edit.title = "Edit";
+    edit.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
+    edit.addEventListener("click", function(){ openProductEditor(idx); });
+
+    const del = document.createElement("button");
+    del.className = "prow-btn del";
+    del.type = "button";
+    del.title = "Hapus";
+    del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+    del.addEventListener("click", function(){
+      if(!confirm('Hapus produk "' + p.nama + '"?')) return;
+      PRODUCTS.splice(idx, 1);
+      saveProducts(PRODUCTS);
+      renderSettingsProdList();
+      renderGrid();
+      toast("Produk dihapus.", "ok");
+    });
+
+    row.appendChild(emo);
+    row.appendChild(info);
+    row.appendChild(edit);
+    row.appendChild(del);
+    box.appendChild(row);
+  });
+}
+
+/* ============================================================
+   PRODUCT EDITOR
+   ============================================================ */
+let editingProdIdx = -1;
+
+function resetProdForm(){
+  $("prodNama").value = "";
+  $("prodKat").value = (CFG.categories && CFG.categories[0]) || "APK";
+  $("prodEmoji").value = "📦";
+  $("prodBadge").value = "";
+  $("prodPlat").value = "Android + iOS";
+  $("prodColor1").value = "#7c3aed";
+  $("prodColor2").value = "#2e1065";
+  DUR.forEach(function(d){ $("price_" + d.k).value = ""; });
+  $("prodErr").textContent = "";
+}
+
+function fillProdForm(p){
+  $("prodNama").value = p.nama || "";
+  $("prodKat").value = p.kat || "";
+  $("prodEmoji").value = p.emoji || "📦";
+  $("prodBadge").value = p.badge || "";
+  $("prodPlat").value = p.plat || "";
+  $("prodColor1").value = p.c[0] || "#7c3aed";
+  $("prodColor2").value = p.c[1] || "#2e1065";
+  DUR.forEach(function(d){
+    const v = p.harga[d.k];
+    $("price_" + d.k).value = v ? v : "";
+  });
+  $("prodErr").textContent = "";
+}
+
+function openProductEditor(idx){
+  editingProdIdx = idx;
+  if(idx >= 0){
+    $("prodModalTitle").textContent = "Edit Produk";
+    fillProdForm(PRODUCTS[idx]);
+    $("btnDeleteProd").style.display = "";
+    $("btnSaveProd").textContent = "Simpan Perubahan";
+  } else {
+    $("prodModalTitle").textContent = "Tambah Produk";
+    resetProdForm();
+    $("btnDeleteProd").style.display = "none";
+    $("btnSaveProd").textContent = "Tambah Produk";
+  }
+  openModal("modalProduct");
+}
+
+$("btnAddProd").addEventListener("click", function(){ openProductEditor(-1); });
+$("btnCancelProd").addEventListener("click", function(){ closeModal("modalProduct"); });
+
+$("btnDeleteProd").addEventListener("click", function(){
+  if(editingProdIdx < 0) return;
+  const p = PRODUCTS[editingProdIdx];
+  if(!p) return;
+  if(!confirm('Hapus produk "' + p.nama + '"?')) return;
+  PRODUCTS.splice(editingProdIdx, 1);
+  saveProducts(PRODUCTS);
+  closeModal("modalProduct");
+  renderSettingsProdList();
+  renderGrid();
+  toast("Produk dihapus.", "ok");
+});
+
+$("btnSaveProd").addEventListener("click", function(){
+  const nama = $("prodNama").value.trim();
+  const err = $("prodErr");
+  err.textContent = "";
+
+  if(nama.length < 2){
+    err.textContent = "Nama produk minimal 2 karakter.";
+    return;
+  }
+
+  const harga = {};
+  DUR.forEach(function(d){
+    const raw = $("price_" + d.k).value;
+    if(raw === "" || raw == null) return;
+    const v = Number(raw);
+    if(!isNaN(v) && v > 0){ harga[d.k] = v; }
+  });
+
+  const item = normalizeProduct({
+    nama: nama,
+    kat: $("prodKat").value.trim() || "LAINNYA",
+    emoji: $("prodEmoji").value.trim() || "📦",
+    badge: $("prodBadge").value.trim(),
+    plat: $("prodPlat").value.trim() || "Android + iOS",
+    c: [$("prodColor1").value || "#7c3aed", $("prodColor2").value || "#2e1065"],
+    harga: harga,
+  });
+
+  if(editingProdIdx >= 0){
+    PRODUCTS[editingProdIdx] = item;
+    toast("Produk diperbarui.", "ok");
+  } else {
+    PRODUCTS.push(item);
+    toast("Produk ditambahkan.", "ok");
+  }
+
+  saveProducts(PRODUCTS);
+  closeModal("modalProduct");
+  renderSettingsProdList();
+  renderChips();
+  renderGrid();
+});
+
+$("btnResetProd").addEventListener("click", function(){
+  if(!confirm("Reset katalog produk ke daftar default?")) return;
+  PRODUCTS = clone(DEFAULT_PRODUCTS).map(normalizeProduct);
+  saveProducts(PRODUCTS);
+  renderSettingsProdList();
+  renderChips();
+  renderGrid();
+  toast("Katalog produk direset ke default.", "ok");
+});
+
+/* ============================================================
+   DEV PANEL (PIN-gated)
+   ============================================================ */
+let devUnlocked = false;
+
+function openDevModal(){
+  if(devUnlocked){
+    $("devGate").hidden = true;
+    $("devContent").hidden = false;
+    renderDevPanel();
+  } else {
+    $("devGate").hidden = false;
+    $("devContent").hidden = true;
+    $("devPinInput").value = "";
+    $("devPinErr").textContent = "";
+  }
+  openModal("modalDev");
+}
+
+$("menuDev").addEventListener("click", function(){
+  closeMenu();
+  openDevModal();
+});
+
+$("btnDevUnlock").addEventListener("click", function(){
+  const pin = $("devPinInput").value;
+  if(pin === String(CFG.devPin)){
+    devUnlocked = true;
+    $("devGate").hidden = true;
+    $("devContent").hidden = false;
+    renderDevPanel();
+  } else {
+    $("devPinErr").textContent = "PIN salah.";
+    $("devPinInput").value = "";
+  }
+});
+$("devPinInput").addEventListener("keydown", function(e){
+  if(e.key === "Enter") $("btnDevUnlock").click();
+});
+
+function renderDevPanel(){
+  renderDevCats();
+  $("devCommPct").value = CFG.commissionPct;
+  renderDevResellers();
+  renderDevStats();
+}
+
+/* --- Categories --- */
+function renderDevCats(){
+  const box = $("devCatList");
+  box.innerHTML = "";
+  (CFG.categories || []).forEach(function(cat){
+    box.appendChild(makeCatRow(cat, cat));
+  });
+}
+function makeCatRow(oldVal, currentVal){
+  const row = document.createElement("div");
+  row.className = "dev-cat-row";
+  row.dataset.old = oldVal;
+
+  const inp = document.createElement("input");
+  inp.type = "text";
+  inp.maxLength = 14;
+  inp.value = currentVal;
+  inp.style.textTransform = "uppercase";
+
+  const del = document.createElement("button");
+  del.type = "button";
+  del.className = "prow-btn del";
+  del.title = "Hapus";
+  del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+  del.addEventListener("click", function(){ row.remove(); });
+
+  row.appendChild(inp);
+  row.appendChild(del);
+  return row;
+}
+
+$("btnDevCatAdd").addEventListener("click", function(){
+  const val = ($("devCatNew").value || "").trim().toUpperCase();
+  if(val.length < 2){ toast("Nama kategori minimal 2 karakter.", "err"); return; }
+  if(val.length > 14){ toast("Nama kategori maksimal 14 karakter.", "err"); return; }
+  const box = $("devCatList");
+  // prevent duplicate
+  const existing = Array.from(box.querySelectorAll("input")).some(function(i){ return (i.value || "").trim().toUpperCase() === val; });
+  if(existing){ toast("Kategori sudah ada.", "err"); return; }
+  box.appendChild(makeCatRow("", val));
+  $("devCatNew").value = "";
+  toast("Kategori ditambahkan ke daftar. Tekan Simpan Kategori.", "ok");
+});
+$("devCatNew").addEventListener("keydown", function(e){
+  if(e.key === "Enter") $("btnDevCatAdd").click();
+});
+
+$("btnDevCatSave").addEventListener("click", function(){
+  const rows = Array.from($("devCatList").querySelectorAll(".dev-cat-row"));
+  const newCats = [];
+  rows.forEach(function(row){
+    const inp = row.querySelector("input");
+    const oldCat = row.dataset.old || "";
+    const newCat = (inp.value || "").trim().toUpperCase().slice(0, 14);
+    if(!newCat) return;
+    if(newCats.indexOf(newCat) !== -1) return;
+    newCats.push(newCat);
+    if(oldCat && oldCat !== newCat){
+      PRODUCTS.forEach(function(p){ if(p.kat === oldCat) p.kat = newCat; });
+    }
+  });
+  if(newCats.length === 0){
+    toast("Minimal 1 kategori.", "err");
+    return;
+  }
+  CFG.categories = newCats;
+  saveConfig(CFG);
+  saveProducts(PRODUCTS);
+  renderChips();
+  renderGrid();
+  renderDevCats();
+  renderSettingsProdList();
+  toast("Kategori disimpan.", "ok");
+});
+
+/* --- Commission % --- */
+$("btnDevSaveComm").addEventListener("click", function(){
+  let v = Number($("devCommPct").value);
+  if(isNaN(v) || v < 0 || v > 90){
+    toast("Persentase tidak valid (0-90).", "err");
+    return;
+  }
+  CFG.commissionPct = Math.round(v);
+  saveConfig(CFG);
+  applyConfig();
+  toast("Komisi reseller disimpan: " + CFG.commissionPct + "%", "ok");
+});
+
+/* --- Resellers list --- */
+function renderDevResellers(){
+  const box = $("devResList");
+  $("devResCount").textContent = RESELLERS.length + " reseller";
+  box.innerHTML = "";
+
+  if(RESELLERS.length === 0){
+    box.innerHTML = '<div class="plist-empty">Belum ada reseller terdaftar.<br>Bagikan web kamu, orang bisa daftar lewat menu 🤝.</div>';
+    return;
+  }
+
+  RESELLERS.forEach(function(r, idx){
+    const row = document.createElement("div");
+    row.className = "prow";
+
+    const emo = document.createElement("div");
+    emo.className = "prow-emo";
+    emo.textContent = "🤝";
+
+    const info = document.createElement("div");
+    info.className = "prow-info";
+    const nm = document.createElement("div");
+    nm.className = "prow-name";
+    nm.textContent = r.name || "Tanpa Nama";
+    const sub = document.createElement("div");
+    sub.className = "prow-sub";
+    sub.textContent = r.code + " · saldo " + rupiah(r.balance) + " · " + (r.orderCount || 0) + " order";
+    info.appendChild(nm); info.appendChild(sub);
+
+    const rst = document.createElement("button");
+    rst.className = "prow-btn";
+    rst.type = "button";
+    rst.title = "Reset saldo";
+    rst.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>';
+    rst.addEventListener("click", function(){
+      if(!confirm("Reset saldo " + (r.name || "reseller") + " ke Rp 0? (anggap sudah dicairkan)")) return;
+      r.balance = 0;
+      saveResellers(RESELLERS);
+      renderDevResellers();
+      toast("Saldo direset.", "ok");
+    });
+
+    const del = document.createElement("button");
+    del.className = "prow-btn del";
+    del.type = "button";
+    del.title = "Hapus reseller";
+    del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+    del.addEventListener("click", function(){
+      if(!confirm('Hapus reseller "' + (r.name || r.code) + '"? Link mereka akan mati.')) return;
+      RESELLERS.splice(idx, 1);
+      saveResellers(RESELLERS);
+      if(sessionCode === r.code){
+        sessionCode = "";
+        try { localStorage.removeItem(LS_SESSION); } catch(_) {}
+      }
+      renderDevResellers();
+      renderDevStats();
+      toast("Reseller dihapus.", "ok");
+    });
+
+    row.appendChild(emo);
+    row.appendChild(info);
+    row.appendChild(rst);
+    row.appendChild(del);
+    box.appendChild(row);
+  });
+}
+
+/* --- Stats --- */
+function renderDevStats(){
+  let totalRevenue = 0, totalCommission = 0;
+  ORDERS.forEach(function(o){
+    totalRevenue += Number(o.total) || 0;
+    totalCommission += Number(o.commission) || 0;
+  });
+  $("devStatOrders").textContent = ORDERS.length;
+  $("devStatRevenue").textContent = rupiah(totalRevenue);
+  $("devStatCommission").textContent = rupiah(totalCommission);
+  $("devStatNet").textContent = rupiah(totalRevenue - totalCommission);
+}
+
+/* --- Change PIN --- */
+$("btnDevSavePin").addEventListener("click", function(){
+  const oldPin = $("devPinOld").value;
+  const newPin = $("devPinNew").value;
+  if(oldPin !== String(CFG.devPin)){ toast("PIN lama salah.", "err"); return; }
+  if(newPin.length < 4){ toast("PIN baru minimal 4 karakter.", "err"); return; }
+  CFG.devPin = newPin;
+  saveConfig(CFG);
+  $("devPinOld").value = "";
+  $("devPinNew").value = "";
+  toast("PIN dev diganti.", "ok");
+});
+
+/* ============================================================
+   RESELLER PANEL
+   ============================================================ */
+function openResellerModal(){
+  renderResellerPanel();
+  openModal("modalReseller");
+}
+$("menuReseller").addEventListener("click", function(){
+  closeMenu();
+  openResellerModal();
+});
+
+document.querySelectorAll(".res-tab").forEach(function(tab){
+  tab.addEventListener("click", function(){
+    const which = tab.dataset.tab;
+    document.querySelectorAll(".res-tab").forEach(function(t){ t.classList.toggle("active", t === tab); });
+    $("resTabRegister").hidden = which !== "register";
+    $("resTabLogin").hidden = which !== "login";
+  });
+});
+
+$("btnResRegister").addEventListener("click", function(){
+  const name = $("resRegName").value.trim();
+  const wa = $("resRegWA").value.replace(/[^0-9]/g, "");
+  const err = $("resRegErr");
+  err.textContent = "";
+  if(name.length < 2){ err.textContent = "Nama minimal 2 karakter."; return; }
+  if(wa.length < 9){ err.textContent = "Nomor WhatsApp tidak valid."; return; }
+
+  const existing = RESELLERS.find(function(r){ return r.wa === wa; });
+  if(existing){
+    sessionCode = existing.code;
+    try { localStorage.setItem(LS_SESSION, sessionCode); } catch(_) {}
+    toast("WA sudah terdaftar. Masuk sebagai " + existing.code, "ok");
+    renderResellerPanel();
+    return;
+  }
+
+  const code = genResellerCode();
+  RESELLERS.push({
+    code: code,
+    name: name,
+    wa: wa,
+    balance: 0,
+    totalSales: 0,
+    orderCount: 0,
+    joinedAt: Date.now(),
+  });
+  saveResellers(RESELLERS);
+  sessionCode = code;
+  try { localStorage.setItem(LS_SESSION, sessionCode); } catch(_) {}
+  toast("Berhasil daftar. Kode kamu: " + code, "ok");
+  renderResellerPanel();
+});
+
+$("btnResLogin").addEventListener("click", function(){
+  const code = ($("resLoginCode").value || "").trim().toUpperCase();
+  const err = $("resLoginErr");
+  err.textContent = "";
+  if(!code){ err.textContent = "Kode kosong."; return; }
+  const r = findReseller(code);
+  if(!r){ err.textContent = "Kode tidak ditemukan."; return; }
+  sessionCode = r.code;
+  try { localStorage.setItem(LS_SESSION, sessionCode); } catch(_) {}
+  toast("Masuk sebagai " + r.name, "ok");
+  renderResellerPanel();
+});
+
+$("btnResLogout").addEventListener("click", function(){
+  sessionCode = "";
+  try { localStorage.removeItem(LS_SESSION); } catch(_) {}
+  renderResellerPanel();
+  toast("Keluar.", "ok");
+});
+
+$("btnResCopyLink").addEventListener("click", function(){
+  const inp = $("resLink");
+  if(!inp.value) return;
+  inp.select();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(inp.value).then(function(){
+      toast("Link disalin.", "ok");
+    }).catch(function(){ toast("Gagal salin, salin manual.", "err"); });
+  } else {
+    try { document.execCommand("copy"); toast("Link disalin.", "ok"); }
+    catch(_) { toast("Gagal salin, salin manual.", "err"); }
+  }
+});
+
+function renderResellerPanel(){
+  const r = currentReseller();
+  if(r){
+    $("resellerAuth").hidden = true;
+    $("resellerPanel").hidden = false;
+
+    $("resName").textContent = r.name || "Reseller";
+    $("resCode").textContent = r.code;
+    $("resBalance").textContent = rupiah(r.balance);
+    $("resSales").textContent = rupiah(r.totalSales);
+    $("resOrders").textContent = r.orderCount || 0;
+
+    const link = location.origin + location.pathname + "?ref=" + r.code;
+    $("resLink").value = link;
+
+    /* history */
+    const hist = ORDERS.filter(function(o){ return o.ref === r.code; })
+      .slice(-20).reverse();
+    const box = $("resHistory");
+    box.innerHTML = "";
+    if(hist.length === 0){
+      box.innerHTML = '<div class="plist-empty">Belum ada komisi.<br>Bagikan link kamu dan mulai jualan.</div>';
+    } else {
+      hist.forEach(function(o){
+        const row = document.createElement("div");
+        row.className = "prow";
+        const emo = document.createElement("div");
+        emo.className = "prow-emo";
+        emo.textContent = "💰";
+        const info = document.createElement("div");
+        info.className = "prow-info";
+        const nm = document.createElement("div");
+        nm.className = "prow-name";
+        nm.textContent = "+" + rupiah(o.commission);
+        const sub = document.createElement("div");
+        sub.className = "prow-sub";
+        sub.textContent = (o.product || "—") + " · " + (o.dur || "") + " · " + rupiah(o.total);
+        info.appendChild(nm); info.appendChild(sub);
+        row.appendChild(emo);
+        row.appendChild(info);
+        box.appendChild(row);
+      });
+    }
+  } else {
+    $("resellerAuth").hidden = false;
+    $("resellerPanel").hidden = true;
+    $("resRegErr").textContent = "";
+    $("resLoginErr").textContent = "";
+    $("resRegName").value = "";
+    $("resRegWA").value = "";
+    $("resLoginCode").value = "";
+  }
+}
+
+/* ============================================================
+   SPLASH
+   ============================================================ */
+function closeIntro(){
+  const intro = $("intro");
+  if(!intro || intro.classList.contains("out")) return;
+  intro.classList.add("out");
+  document.body.classList.remove("introing");
+  setTimeout(function(){ intro.remove(); }, 500);
+}
+$("skipIntro").addEventListener("click", closeIntro);
+setTimeout(closeIntro, 1600);
+
+/* ============================================================
+   INIT
+   ============================================================ */
+applyConfig();
+renderChips();
+renderGrid();
+
+})();
+</script>
+</body>
+</html>
